@@ -1,5 +1,5 @@
 import { connect } from 'cloudflare:sockets';
-const TOKEN = 'xxx';
+const TOKEN = '9e50e9a5-1ae2-431b-a9bf-8d5ed05abbdb';
 const encoder = new TextEncoder();
 
 export default {
@@ -8,7 +8,7 @@ export default {
             const upgradeHeader = request.headers.get('Upgrade');
             if (!upgradeHeader || upgradeHeader.trim().toLowerCase() !== 'websocket') {
                 return new URL(request.url).pathname === '/'
-                    ? new Response('WebSocket Proxy Server', { status: 200 })
+                    ? new Response('WebSocket xyZ Server', { status: 200 })
                     : new Response('Expected WebSocket', { status: 426 });
             }
             if (TOKEN && request.headers.get('Sec-WebSocket-Protocol') !== TOKEN) {
@@ -120,7 +120,7 @@ async function handleSession(webSocket) {
         
         try {
             const original = parseAddress(targetAddr);
-            const fallbackIPs = [];
+            const fallbackIPs = ['更改'];
             if (proxyIP) {
                 fallbackIPs.push(proxyIP);
             }
